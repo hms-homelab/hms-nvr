@@ -96,14 +96,13 @@ bool MqttClient::publish(const std::string& topic, const std::string& payload,
     }
 }
 
+// Paho callbacks: no connection_mutex_ here (see connected_ in MqttClient.h)
 void MqttClient::onConnectionLost(const std::string& cause) {
-    std::lock_guard<std::recursive_mutex> lock(connection_mutex_);
     connected_ = false;
     std::cerr << "[MQTT] Connection lost: " << cause << std::endl;
 }
 
 void MqttClient::onReconnected(const std::string& /*cause*/) {
-    std::lock_guard<std::recursive_mutex> lock(connection_mutex_);
     connected_ = true;
     std::cout << "[MQTT] Reconnected" << std::endl;
 }

@@ -116,7 +116,9 @@ void NvrManager::onCameraEvent(const CameraEvent& event) {
                            + std::to_string(event.index) + " consecutive failures";
 
         std::string json_str = toJson(payload);
-        mqtt_->publish("hms_nvr/alert/camera_down", json_str, 1, true);
+        // Not retained: an alert is an event, a retained copy is replayed to
+        // every new subscriber (e.g. Home Assistant on restart) as a new alert
+        mqtt_->publish("hms_nvr/alert/camera_down", json_str, 1, false);
         std::cerr << timestamp() << " [NVR] ALERT published: hms_nvr/alert/camera_down "
                   << json_str << std::endl;
     }
@@ -125,7 +127,7 @@ void NvrManager::onCameraEvent(const CameraEvent& event) {
 Json::Value NvrManager::getStatus() const {
     Json::Value status;
     status["service"] = "hms-nvr";
-    status["version"] = "1.0.0";
+    status["version"] = "1.1.2";
 
     Json::Value cameras(Json::arrayValue);
     for (const auto& stream : streams_) {

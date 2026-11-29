@@ -1,6 +1,7 @@
 #pragma once
 
 #include <mqtt/async_client.h>
+#include <atomic>
 #include <string>
 #include <functional>
 #include <mutex>
@@ -29,6 +30,9 @@ public:
                  int qos = 1, bool retain = false);
 
 private:
+    // Lets tests/MqttClientTest.cpp hold connection_mutex_ and read the client id
+    friend class MqttClientTestAccess;
+
     void onConnectionLost(const std::string& cause);
     void onReconnected(const std::string& cause);
 
@@ -37,8 +41,11 @@ private:
     std::string broker_address_;
     std::string username_;
     std::string password_;
-    bool connected_ = false;
-    bool initial_connect_done_ = false;
+    // Atomic so the Paho callbacks never take connection_mutex_: Paho runs them
+    // holding its own lock, and publish()/isConnected() hold connection_mutex_
+    // while calling into Paho, so a callback waiting on it deadlocks both.
+    std::atomic<bool> connected_{false};
+    std::atomic<bool> initial_connect_done_{false};
     mutable std::recursive_mutex connection_mutex_;
 };
 

@@ -36,6 +36,9 @@ public:
     Json::Value getStatus() const;
 
 private:
+    // Lets tests/NvrManagerTest.cpp feed onCameraEvent() directly
+    friend class NvrManagerTestAccess;
+
     void onCameraEvent(const CameraEvent& event);
 
     std::shared_ptr<MqttClient> mqtt_;
