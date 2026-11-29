@@ -14,7 +14,7 @@ namespace hms_nvr {
 struct CameraConfig {
     std::string id;          // e.g. "front_door"
     std::string name;        // e.g. "Front Door"
-    std::string host;        // e.g. "192.168.2.43"
+    std::string host;        // e.g. "192.0.2.20"
     std::string username;
     std::string password;
     std::string model;       // e.g. "Amcrest IP4M-1041"

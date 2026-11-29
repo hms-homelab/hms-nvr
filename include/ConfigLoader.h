@@ -13,10 +13,11 @@ struct AppConfig {
     int threads = 2;
 
     // MQTT
-    std::string mqtt_broker = "192.168.2.15";
+    // Generic defaults; credentials come from the config file only.
+    std::string mqtt_broker = "localhost";
     int mqtt_port = 1883;
-    std::string mqtt_username = "aamat";
-    std::string mqtt_password = "exploracion";
+    std::string mqtt_username;
+    std::string mqtt_password;
     std::string mqtt_client_id = "hms_nvr";
 
     // Cameras

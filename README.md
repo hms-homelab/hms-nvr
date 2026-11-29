@@ -80,6 +80,7 @@ sudo mkdir -p /etc/hms-nvr
 sudo cp config/hms-nvr.yaml.example /etc/hms-nvr/hms-nvr.yaml
 # Edit /etc/hms-nvr/hms-nvr.yaml with your camera credentials
 
+sudo useradd --system --no-create-home hms-nvr   # the account the unit runs as
 sudo cp hms-nvr.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now hms-nvr
@@ -100,7 +101,7 @@ All settings are in `hms-nvr.yaml`:
 
 | Field | Default | Description |
 |-------|---------|-------------|
-| `mqtt.broker` | `192.168.2.15` | MQTT broker host |
+| `mqtt.broker` | `localhost` | MQTT broker host |
 | `mqtt.port` | `1883` | MQTT broker port |
 | `mqtt.username` | - | MQTT username |
 | `mqtt.password` | - | MQTT password |
@@ -112,7 +113,7 @@ All settings are in `hms-nvr.yaml`:
 cameras:
   - id: "front_door"          # MQTT camera_id
     name: "Front Door"        # Friendly name
-    host: "192.168.2.43"      # Camera IP
+    host: "192.0.2.20"        # Camera IP
     username: "admin"          # Camera HTTP user
     password: "password"       # Camera HTTP password
     model: "Amcrest AD410"     # Optional, shown in health

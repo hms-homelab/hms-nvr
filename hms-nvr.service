@@ -1,13 +1,11 @@
 [Unit]
 Description=HMS-NVR - Amcrest Camera Event Stream Monitor
-After=network.target emqx.service
-Wants=emqx.service
+After=network.target mosquitto.service
 
 [Service]
 Type=simple
-User=aamat
-Group=aamat
-WorkingDirectory=/home/aamat/maestro_hub/projects/hms-nvr
+User=hms-nvr
+Group=hms-nvr
 ExecStart=/usr/local/bin/hms_nvr --config /etc/hms-nvr/hms-nvr.yaml
 Restart=always
 RestartSec=5

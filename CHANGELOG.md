@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+- MQTT settings the config file leaves out now fall back to generic defaults: `localhost` and no credentials. A config that sets them behaves exactly as before.
+- `hms-nvr.service` orders itself after `mosquitto.service` instead of wanting and ordering after `emqx.service`, runs as a dedicated `hms-nvr` account and has no machine-specific working directory. The install steps create the account.
+- Example addresses in the README, `config/hms-nvr.yaml.example` and code comments are documentation addresses (192.0.2.x) instead of private LAN addresses.
+
+### Added
+- `tests/ConfigLoaderTest.cpp`: a config without MQTT credentials gets none built in, and credentials in the config still win.
+
 ## [1.1.2] - 2026-11-28
 
 ### Fixed

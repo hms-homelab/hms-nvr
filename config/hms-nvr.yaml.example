@@ -6,7 +6,7 @@ server:
   threads: 2
 
 mqtt:
-  broker: "192.168.2.15"
+  broker: "192.0.2.10"
   port: 1883
   username: "your_mqtt_user"
   password: "your_mqtt_password"
@@ -15,7 +15,7 @@ mqtt:
 cameras:
   - id: "front_door"
     name: "Front Door"
-    host: "192.168.2.43"
+    host: "192.0.2.20"
     username: "admin"
     password: "your_camera_password"
     model: "Amcrest AD410"
@@ -26,7 +26,7 @@ cameras:
 
   - id: "patio"
     name: "Patio"
-    host: "192.168.2.59"
+    host: "192.0.2.21"
     username: "admin"
     password: "your_camera_password"
     model: "Amcrest IP4M-1041"
